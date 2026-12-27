@@ -177,6 +177,41 @@ describe('PaginationNav', () => {
 
       expect(screen.getAllByLabelText('Select Seite number')).toHaveLength(2);
     });
+
+    it('should translate the whole label of the overflow selects', () => {
+      const translations: Record<string, string> = {
+        'carbon.pagination-nav.item': 'Seite',
+        'carbon.pagination-nav.select-item': 'Seitenzahl auswählen',
+      };
+      const translateWithId = (id: string) => translations[id] ?? id;
+      render(
+        <PaginationNav
+          totalItems={10}
+          itemsShown={4}
+          page={5}
+          translateWithId={translateWithId}
+        />
+      );
+
+      expect(screen.getAllByLabelText('Seitenzahl auswählen')).toHaveLength(2);
+    });
+
+    it('should translate the whole label of the disabled overflow select', () => {
+      const translateWithId = (id: string) => `[${id}]`;
+      render(
+        <PaginationNav
+          totalItems={10}
+          itemsShown={4}
+          page={5}
+          disableOverflow
+          translateWithId={translateWithId}
+        />
+      );
+
+      expect(
+        screen.getAllByLabelText('[carbon.pagination-nav.select-item]')
+      ).toHaveLength(2);
+    });
   });
 
   describe('behaves as expected', () => {

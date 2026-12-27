@@ -28,6 +28,7 @@ const translationIds = {
   'carbon.pagination-nav.next': 'carbon.pagination-nav.next',
   'carbon.pagination-nav.previous': 'carbon.pagination-nav.previous',
   'carbon.pagination-nav.item': 'carbon.pagination-nav.item',
+  'carbon.pagination-nav.select-item': 'carbon.pagination-nav.select-item',
   'carbon.pagination-nav.active': 'carbon.pagination-nav.active',
   'carbon.pagination-nav.of': 'carbon.pagination-nav.of',
 } as const;
@@ -38,6 +39,7 @@ const defaultTranslations: Record<TranslationKey, string> = {
   [translationIds['carbon.pagination-nav.next']]: 'Next',
   [translationIds['carbon.pagination-nav.previous']]: 'Previous',
   [translationIds['carbon.pagination-nav.item']]: 'Page',
+  [translationIds['carbon.pagination-nav.select-item']]: 'Select Page number',
   [translationIds['carbon.pagination-nav.active']]: 'Active',
   [translationIds['carbon.pagination-nav.of']]: 'of',
 };
@@ -45,6 +47,18 @@ const defaultTranslations: Record<TranslationKey, string> = {
 const defaultTranslateWithId: TFunc<TranslationKey> = (messageId) => {
   return defaultTranslations[messageId];
 };
+
+/**
+ * Builds the label of the overflow select. Translations that only know the
+ * `carbon.pagination-nav.item` key keep working: when the select label isn't
+ * translated, the label is assembled from the item label as before.
+ */
+function getSelectLabel(t: TFunc<TranslationKey>) {
+  const label = t('carbon.pagination-nav.select-item');
+  return label && label !== 'carbon.pagination-nav.select-item'
+    ? label
+    : `Select ${t('carbon.pagination-nav.item')} number`;
+}
 
 // https://reactjs.org/docs/hooks-faq.html#how-to-get-the-previous-props-or-state
 function usePrevious(value: number) {
@@ -198,7 +212,9 @@ function PaginationItem({
 
 export interface PaginationOverflowProps
   extends TranslateWithId<
-    'carbon.pagination-nav.item' | 'carbon.pagination-nav.active'
+    | 'carbon.pagination-nav.item'
+    | 'carbon.pagination-nav.select-item'
+    | 'carbon.pagination-nav.active'
   > {
   /**
    * How many items to display in this overflow.
@@ -240,7 +256,7 @@ function PaginationOverflow({
           {}
           <select
             className={`${prefix}--pagination-nav__page ${prefix}--pagination-nav__page--select`}
-            aria-label={`Select ${t('carbon.pagination-nav.item')} number`}
+            aria-label={getSelectLabel(t)}
             disabled></select>
           <div className={`${prefix}--pagination-nav__select-icon-wrapper`}>
             <OverflowMenuHorizontal
@@ -259,7 +275,7 @@ function PaginationOverflow({
           {}
           <select
             className={`${prefix}--pagination-nav__page ${prefix}--pagination-nav__page--select`}
-            aria-label={`Select ${t('carbon.pagination-nav.item')} number`}
+            aria-label={getSelectLabel(t)}
             onChange={(e) => {
               const index = Number(e.target.value);
               onSelect?.(index);
