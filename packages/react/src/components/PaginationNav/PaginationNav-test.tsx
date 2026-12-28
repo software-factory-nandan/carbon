@@ -181,7 +181,7 @@ describe('PaginationNav', () => {
     it('should translate the whole label of the overflow selects', () => {
       const translations: Record<string, string> = {
         'carbon.pagination-nav.item': 'Seite',
-        'carbon.pagination-nav.select-item': 'Seitenzahl auswählen',
+        'carbon.pagination-nav.select-page-number': 'Seitenzahl auswählen',
       };
       const translateWithId = (id: string) => translations[id] ?? id;
       render(
@@ -209,7 +209,7 @@ describe('PaginationNav', () => {
       );
 
       expect(
-        screen.getAllByLabelText('[carbon.pagination-nav.select-item]')
+        screen.getAllByLabelText('[carbon.pagination-nav.select-page-number]')
       ).toHaveLength(2);
     });
   });

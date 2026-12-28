@@ -28,7 +28,8 @@ const translationIds = {
   'carbon.pagination-nav.next': 'carbon.pagination-nav.next',
   'carbon.pagination-nav.previous': 'carbon.pagination-nav.previous',
   'carbon.pagination-nav.item': 'carbon.pagination-nav.item',
-  'carbon.pagination-nav.select-item': 'carbon.pagination-nav.select-item',
+  'carbon.pagination-nav.select-page-number':
+    'carbon.pagination-nav.select-page-number',
   'carbon.pagination-nav.active': 'carbon.pagination-nav.active',
   'carbon.pagination-nav.of': 'carbon.pagination-nav.of',
 } as const;
@@ -39,7 +40,8 @@ const defaultTranslations: Record<TranslationKey, string> = {
   [translationIds['carbon.pagination-nav.next']]: 'Next',
   [translationIds['carbon.pagination-nav.previous']]: 'Previous',
   [translationIds['carbon.pagination-nav.item']]: 'Page',
-  [translationIds['carbon.pagination-nav.select-item']]: 'Select Page number',
+  [translationIds['carbon.pagination-nav.select-page-number']]:
+    'Select Page number',
   [translationIds['carbon.pagination-nav.active']]: 'Active',
   [translationIds['carbon.pagination-nav.of']]: 'of',
 };
@@ -54,8 +56,8 @@ const defaultTranslateWithId: TFunc<TranslationKey> = (messageId) => {
  * translated, the label is assembled from the item label as before.
  */
 function getSelectLabel(t: TFunc<TranslationKey>) {
-  const label = t('carbon.pagination-nav.select-item');
-  return label && label !== 'carbon.pagination-nav.select-item'
+  const label = t('carbon.pagination-nav.select-page-number');
+  return label && label !== 'carbon.pagination-nav.select-page-number'
     ? label
     : `Select ${t('carbon.pagination-nav.item')} number`;
 }
@@ -213,7 +215,7 @@ function PaginationItem({
 export interface PaginationOverflowProps
   extends TranslateWithId<
     | 'carbon.pagination-nav.item'
-    | 'carbon.pagination-nav.select-item'
+    | 'carbon.pagination-nav.select-page-number'
     | 'carbon.pagination-nav.active'
   > {
   /**
